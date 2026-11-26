@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", () => {
 
     // ============================================================
-    //  PROYECTO DATA — 10 Proyectos con Slider Dual (App/Web + Canva/Diagramas) y Resumen
+    //  PROYECTO DATA — 11 Proyectos con Slider Dual (App/Web + Canva/Diagramas) y Resumen
     // ============================================================
     const projectsData = [
         {
@@ -464,6 +464,31 @@ document.addEventListener("DOMContentLoaded", () => {
             webStatus: "Demo local / Docker (Render & Railway)",
             repoUrl: null,
             repoStatus: "Pendiente"
+        },
+        {
+            title: "Tótem Interactivo — Asistente Virtual EEST N°5",
+            category: "IoT • Arduino PIR • Web Serial API",
+            filterGroup: "ia",
+            featured: false,
+            hasDiagrams: false,
+            highlightStat: "Arduino PIR + Web Serial • 20 Audios & Lip-Sync",
+            description: "Asistente virtual físico para la EEST N° 5: detecta presencia con sensor PIR en Arduino, se conecta directo al navegador vía Web Serial API y saluda presentando la escuela con una cara animada que habla en Canvas 2D.",
+            details: "Sistema interactivo que une hardware y web sin servidores intermedios. El firmware en Arduino (totem-arduino.ino) monitorea un sensor infrarrojo pasivo PIR en el pin 7 exigiendo 3 segundos de presencia sostenida, bloqueo hasta despeje (waitingForClear) y cooldown de 5 segundos antes de emitir el comando TRIGGER a 9600 bps. La interfaz web (HTML5 Canvas + JavaScript Vanilla) se vincula al puerto serie mediante la Web Serial API (navigator.serial + TextDecoder en streaming), dibuja a 60 FPS un rostro animado con respiración suave, parpadeo automático e interpolación lineal (Lerp) en la boca, y reproduce secuencialmente 20 audios WAV sincronizados con sus 20 archivos de visemas de Rhubarb Lip Sync.",
+            summaryPoints: [
+                "Detección física anti-rebotes en Arduino (sensor PIR pin 7): presencia sostenida de 3 s, cooldown de 5 s y señal serial TRIGGER a 9600 bps.",
+                "Conexión directa Arduino → Navegador con Web Serial API (sin backend ni pasarelas intermedias).",
+                "Rostro animado en HTML5 Canvas 2D con respiración, parpadeo y lip-sync suavizado (Lerp) sobre 20 locuciones WAV y visemas de Rhubarb."
+            ],
+            tags: ["HTML5 Canvas", "JavaScript", "Web Serial API", "Arduino / C++", "Sensor PIR", "Rhubarb Lip Sync"],
+            appSlides: [
+                { src: "totem_home.png", caption: "Tótem EEST N° 5 — Rostro animado en reposo listo para vincular Arduino por Web Serial API" },
+                { src: "totem_hablando.png", caption: "Animación labial en tiempo real (visemas Rhubarb + interpolación Lerp) al recibir TRIGGER" }
+            ],
+            canvaSlides: [],
+            mainImage: "totem_home.png",
+            webUrl: null,
+            webStatus: "App local (Web Serial + Arduino)",
+            repoUrl: "https://github.com/gonzalezalan-23/Totem"
         }
     ];
 
