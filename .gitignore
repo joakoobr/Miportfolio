@@ -1,0 +1,8 @@
+# Documentación personal local (no requerida para el despliegue web)
+Guia_Portfolio_Joaquin_Obregon.pdf
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log

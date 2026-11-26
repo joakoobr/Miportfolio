@@ -1,351 +1,585 @@
 <!DOCTYPE html>
 <html lang="es">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Joaquín Obregón | Lógica & Estilo</title>
     <link rel="stylesheet" href="index.css">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fira+Code:wght@400;700&family=Montserrat:wght@400;500;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Fira+Code:wght@400;700&family=Montserrat:wght@400;500;700&display=swap"
+        rel="stylesheet">
     <link rel="icon" type="image/png" href="obrbarber.jpg">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.15.1/devicon.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 
-<body>
+<body data-persona="dev">
+    <!-- Filtro SVG Gooey para transiciones líquidas -->
+    <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+        <defs>
+            <filter id="gooey">
+                <feGaussianBlur in="SourceGraphic" stdDeviation="8" result="blur" />
+                <feColorMatrix in="blur" mode="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9"
+                    result="gooey" />
+                <feComposite in="SourceGraphic" in2="gooey" operator="atop" />
+            </filter>
+        </defs>
+    </svg>
+
     <!-- Efectos visuales de fondo -->
     <div class="noise-overlay"></div>
     <div class="ambient-light light-1"></div>
     <div class="ambient-light light-2"></div>
+    <canvas id="topoCanvas" aria-hidden="true"></canvas>
     <div id="particles-container"></div>
 
     <div class="cursor-dot"></div>
     <div class="cursor-outline"></div>
 
-    <!-- FONDO ENRIQUECIDO: Barbería + Programación -->
-    <div class="bg-icons-container">
-        <!-- Barbería -->
-        <i class="fa-solid fa-scissors bg-icon" style="top: 15%; left: 10%; font-size: 3rem; transform: rotate(-20deg);"></i>
-        <i class="fa-solid fa-comb bg-icon" style="top: 45%; left: 5%; font-size: 4rem; transform: rotate(15deg);"></i>
-        <i class="fa-solid fa-spray-can bg-icon" style="top: 85%; left: 15%; font-size: 2.5rem; transform: rotate(10deg);"></i>
-        <i class="fa-solid fa-chair bg-icon" style="top: 30%; left: 85%; font-size: 3.5rem;"></i>
-        <i class="fa-solid fa-scissors bg-icon" style="top: 75%; left: 90%; font-size: 2.8rem; transform: rotate(45deg);"></i>
-        <i class="fa-solid fa-pump-soap bg-icon" style="top: 60%; left: 50%; font-size: 2rem;"></i>
-        <i class="fa-solid fa-droplet bg-icon" style="top: 80%; left: 30%; font-size: 3rem; transform: rotate(30deg);"></i>
-        <i class="fa-solid fa-store bg-icon" style="top: 20%; left: 35%; font-size: 4rem;"></i>
-        <i class="fa-solid fa-brush bg-icon" style="top: 90%; left: 70%; font-size: 2.5rem; transform: rotate(-15deg);"></i>
-        <i class="fa-solid fa-jug-detergent bg-icon" style="top: 10%; left: 80%; font-size: 2rem; transform: rotate(15deg);"></i>
-        <!-- Programación -->
-        <i class="fa-solid fa-code bg-icon" style="top: 12%; left: 50%; font-size: 3rem; opacity: 0.15;"></i>
-        <i class="fa-solid fa-terminal bg-icon" style="top: 70%; left: 10%; font-size: 3.5rem; opacity: 0.15; transform: rotate(-10deg);"></i>
-        <i class="fa-brands fa-python bg-icon" style="top: 35%; left: 25%; font-size: 4rem; opacity: 0.1;"></i>
-        <i class="fa-brands fa-js bg-icon" style="top: 55%; left: 80%; font-size: 3.5rem; opacity: 0.1; transform: rotate(20deg);"></i>
-        <i class="fa-solid fa-database bg-icon" style="top: 88%; left: 50%; font-size: 3rem; opacity: 0.12;"></i>
-        <i class="fa-brands fa-html5 bg-icon" style="top: 25%; left: 65%; font-size: 4rem; opacity: 0.1; transform: rotate(-15deg);"></i>
-        <span class="bg-text" style="top: 40%; left: 40%;">console.log("Estilo");</span>
-        <span class="bg-text" style="top: 65%; left: 65%;">def fade():</span>
-        <span class="bg-text" style="top: 15%; left: 25%;">&lt;/&gt;</span>
-        <span class="bg-text" style="top: 85%; left: 85%;">{ }</span>
-    </div>
-
-    <!-- NAVBAR MEJORADO CON MENÚ DESPLEGABLE RESPONSIVE -->
+    <!-- ===== NAVBAR ===== -->
     <header class="navbar">
         <div class="container nav-container">
-            <div class="logo-text">JOAQUIN OBREGON / <span>/ "OBRBARBER"</span></div>
+            <div class="logo-text">JOAQUIN OBREGON / <span class="logo-accent">/ "OBRBARBER"</span></div>
             <button class="mobile-toggle" aria-label="Abrir menú">
                 <i class="fa-solid fa-bars"></i>
             </button>
             <nav class="nav-links">
+                <div class="nav-liquid-pill" id="navLiquidPill" aria-hidden="true"></div>
                 <ul class="menu-principal">
                     <li><a href="#inicio" class="magnetic-item"><i class="fa-solid fa-house"></i> Inicio</a></li>
-                    
                     <li class="dropdown">
                         <a href="#sobre-mi" class="magnetic-item dropdown-toggle">
-                            <i class="fa-solid fa-user-tie"></i> Perfil <i class="fa-solid fa-chevron-down flecha-drop"></i>
+                            <i class="fa-solid fa-user-tie"></i> Perfil <i
+                                class="fa-solid fa-chevron-down flecha-drop"></i>
                         </a>
                         <ul class="submenu">
-                            <li><a href="#formacion"><i class="fa-solid fa-graduation-cap"></i> Trayectoria</a></li>
-                            <li><a href="#destrezas"><i class="fa-solid fa-microchip"></i> Skills Tecnológicos</a></li>
+                            <li><a href="#sobre-mi"><i class="fa-solid fa-id-card"></i> Sobre Mí</a></li>
+                            <li><a href="#destrezas"><i class="fa-solid fa-microchip"></i> Herramientas</a></li>
+                            <li><a href="#trayectoria"><i class="fa-solid fa-graduation-cap"></i> Trayectoria</a></li>
                         </ul>
                     </li>
-
-                    <li class="menu-principal">
-                        <a href="#proyectos" class="magnetic-item">
-                            <i class="fa-solid fa-house"></i> Proyectos
-                        </a>
-                    </li>
-
+                    <li><a href="#proyectos" class="magnetic-item"><i class="fa-solid fa-house"></i> Proyectos</a></li>
                     <li><a href="#redes" class="magnetic-item"><i class="fa-solid fa-hashtag"></i> Redes</a></li>
+                    <li><a href="#contacto" class="magnetic-item"><i class="fa-solid fa-paper-plane"></i> Contacto</a>
+                    </li>
                 </ul>
             </nav>
         </div>
+        <div class="scroll-progress-bar" id="scrollProgressBar"></div>
     </header>
 
-    <section class="inicio" id="inicio">
-        <div class="marquee-bg">
-            <div class="marquee-track">
-                <span>BARBERO Y PROGRAMADOR • BARBERO Y PROGRAMADOR • BARBERO Y PROGRAMADOR • </span>
-                <span>BARBERO Y PROGRAMADOR • BARBERO Y PROGRAMADOR • BARBERO Y PROGRAMADOR • </span>
-            </div>
-        </div>
-
-        <div class="hero-content">
-            <!-- Efecto Glitch Eliminado -->
-            <p class="hero-subtitle">// SISTEMAS & ESTILISMO</p>
-            <h1 class="hero-title">OBREGON <span class="razor-slash"></span><br>JOAQUIN</h1>
-            <p class="typing-text">Código estructurado y espíritu emprendedor.</p>
-            <a href="#sobre-mi" class="scroll-down-btn magnetic-item mt-3">
-                <i class="fa-solid fa-chevron-down" style="color: var(--vintage-gold); font-size: 2rem;"></i>
-            </a>
-        </div>
-
-        <div class="hero-slider-wrapper">
-            <div class="slider-diagonal-line"></div>
-            <img src="1.png" class="hero-slide active" alt="Corte 1">
-            <img src="4.png" class="hero-slide" alt="Corte 2">
-            <img src="3.png" class="hero-slide" alt="Herramientas Barbería">
-            <img src="2.png" class="hero-slide" alt="Código">
-            <div class="slider-overlay-dark"></div>
-        </div>
-    </section>
-
-    <div class="barber-marquee">
-        <div class="marquee-content">
-            ✦ PROACTIVIDAD ✦ ATENCIÓN AL CLIENTE ✦ RESOLUCIÓN DE PROBLEMAS ✦ LÓGICA MATEMÁTICA ✦ EMPRENDIMIENTO ✦ CÓDIGO LIMPIO ✦ CORTES LIMPIOS ✦ PROACTIVIDAD ✦ ATENCIÓN AL CLIENTE ✦ RESOLUCIÓN DE PROBLEMAS ✦ LÓGICA MATEMÁTICA ✦ EMPRENDIMIENTO ✦ CÓDIGO LIMPIO ✦ CORTES LIMPIOS
-        </div>
-    </div>
-
-    <section class="seccion-principal" id="sobre-mi">
-        <div class="tarjeta-razor reveal glass-effect">
-            <div class="caja-cara-razor">
-                <div class="cara-overlay">
-                    <img src="YO.png" alt="Joaquín Obregón" class="cara-img">
-                </div>
-            </div>
-            <div class="caja-presentacion">
-                <h2 class="section-heading">SOBRE MÍ<span class="punto-rojo">.</span></h2>
-                <h3 class="rol-destacado">Desarrollador de Software & Barbero Profesional</h3>
-                <p>
-                Cursando el 7mo año de la orientación en Programación en la Escuela Técnica N°5 de Berazategui, he descubierto que el software más eficiente no solo requiere buena lógica, sino entender a las personas que lo usan.
-                </p>
-                <p>
-                A través de mi experiencia en el trato directo con el público y, fundamentalmente, como barbero certificado con dos cursos finalizados, he forjado una ética de trabajo enfocada en el <strong>espíritu emprendedor, la escucha activa y la proactividad</strong>. Mi objetivo es combinar la precisión matemática del código con mis habilidades sociales para aportar soluciones de software que realmente impacten.
-                </p>
-                <div class="btn-cv-container">
-                    <a href="mi_cv.pdf" class="btn-razor magnetic-item" download>
-                        <span class="btn-text">DESCARGAR CV</span>
-                    </a>    
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section class="seccion-oscura" id="redes">
-        <div class="container">
-            <h2 class="section-heading text-center reveal">SOCIAL & ESTILO<span class="punto-rojo">.</span></h2>
-            
-            <div class="ig-wrapper reveal glass-effect">
-                <div class="ig-header">
-                    <div class="ig-avatar">
-                        <img src="obrbarber.jpg" alt="Logo Barberia">
+    <main id="portfolioMain" class="portfolio-main">
+        <!-- ===== 0. INICIO — DUAL MODE HERO: PROGRAMADOR vs BARBERÍA ===== -->
+        <section class="section-block section-inicio" id="inicio">
+            <div class="hero-content">
+                <!-- Switch interactivo iOS 26 Liquid Glass: Programador vs Barbería -->
+                <div class="persona-switch-wrap">
+                    <div class="persona-switch-capsule" id="personaSwitch" role="tablist"
+                        aria-label="Seleccionar modo del portfolio">
+                        <div class="persona-switch-thumb" aria-hidden="true"></div>
+                        <button class="persona-btn active" data-mode="dev" role="tab" aria-selected="true">
+                            <i class="fa-solid fa-code"></i> <span>Programador</span>
+                        </button>
+                        <button class="persona-btn" data-mode="barber" role="tab" aria-selected="false">
+                            <i class="fa-solid fa-scissors"></i> <span>Barbería</span>
+                        </button>
                     </div>
-                    <div class="ig-info">
-                        <div class="ig-username-row">
-                            <h3>@obrbarber</h3>
-                            <a href="https://instagram.com/obrbarber" target="_blank" class="btn-razor btn-small magnetic-item">Seguir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                </div>
+
+                <!-- PANEL MODO PROGRAMADOR -->
+                <div class="persona-panel persona-dev active" id="panelDev">
+                    <div class="hero-status-pill">
+                        <span class="status-dot"></span>
+                        <span>DISPONIBLE • DESARROLLO DE SOFTWARE & UI</span>
+                    </div>
+                    <p class="hero-subtitle">// ARQUITECTURA WEB, FIREBASE & PYTHON</p>
+                    <h1 class="hero-title">OBREGON<br>JOAQUIN</h1>
+                    <p class="typing-text"><span id="heroDynamicText">Código estructurado, sistemas reales e interfaces
+                            Liquid Glass.</span><span class="typing-cursor">|</span></p>
+
+                    <div class="hero-kpi-strip">
+                        <span class="kpi-chip"><i class="fa-solid fa-layer-group"></i> 10 Proyectos</span>
+                        <span class="kpi-chip"><i class="fa-solid fa-fire"></i> Firebase & SQL</span>
+                        <span class="kpi-chip"><i class="fa-solid fa-graduation-cap"></i> Técnica N°5 (7mo)</span>
+                    </div>
+
+                    <div class="hero-interactive-dock">
+                        <a href="#proyectos" class="btn-cv hero-cta-primary">
+                            <span>VER PROYECTOS</span> <i class="fa-solid fa-arrow-down-long"></i>
+                        </a>
+                        <a href="mi_cv.pdf" class="btn-cv hero-cta-ghost" download>
+                            <span>DESCARGAR CV</span> <i class="fa-solid fa-file-arrow-down"></i>
+                        </a>
+                        <div class="hero-slide-controls dev-slide-controls" id="heroDevControls"
+                            aria-label="Cambiar visual de programador">
+                            <button class="hero-dev-dot active" data-dev-slide="0" title="Código & Sistemas"></button>
+                            <button class="hero-dev-dot" data-dev-slide="1" title="PromoKiosco Studio"></button>
+                            <button class="hero-dev-dot" data-dev-slide="2" title="CalendarioTec5 KRONOS"></button>
+                            <button class="hero-dev-dot" data-dev-slide="3" title="Vitalia Web"></button>
                         </div>
-                        <div class="ig-stats">
-                            <span><strong>+4 AÑOS</strong> cortando y dando estilo.</span>
+                    </div>
+                </div>
+
+                <!-- PANEL MODO BARBERÍA (OFICIO / HOBBY) -->
+                <div class="persona-panel persona-barber" id="panelBarber" aria-hidden="true">
+                    <div class="hero-status-pill barber-pill">
+                        <span class="status-dot barber-dot"></span>
+                        <span>OBRBARBER STUDIO • TURNOS POR DM</span>
+                    </div>
+                    <p class="hero-subtitle barber-sub">// OFICIO, ESTILISMO & PRECISIÓN</p>
+                    <h1 class="hero-title barber-title">OBRBARBER<br><span class="hero-title-accent">STUDIO</span></h1>
+                    <p class="typing-text">Cortes precisos, fade moderno, perfilado y +820hs certificadas en
+                        Berazategui.</p>
+
+                    <div class="hero-kpi-strip">
+                        <span class="kpi-chip"><i class="fa-solid fa-award"></i> +4 Años de Estilo</span>
+                        <span class="kpi-chip"><i class="fa-solid fa-certificate"></i> Ink Barber & EVIC</span>
+                        <span class="kpi-chip"><i class="fa-brands fa-instagram"></i> DM @obrbarber</span>
+                    </div>
+
+                    <div class="hero-interactive-dock">
+                        <a href="https://ig.me/m/obrbarber" target="_blank" rel="noopener"
+                            class="btn-cv hero-cta-primary barber-cta">
+                            <span>AGENDAR POR DM</span> <i class="fa-brands fa-instagram"></i>
+                        </a>
+                        <a href="#redes" class="btn-cv hero-cta-ghost">
+                            <span>VER FEED @OBRBARBER</span> <i class="fa-solid fa-images"></i>
+                        </a>
+                        <div class="hero-slide-controls" id="heroSlideControls" aria-label="Cambiar foto de corte">
+                            <button class="hero-dot active" data-slide="0" title="Fade 1"></button>
+                            <button class="hero-dot" data-slide="1" title="Fade 2"></button>
+                            <button class="hero-dot" data-slide="2" title="Herramientas"></button>
+                            <button class="hero-dot" data-slide="3" title="Detalle"></button>
                         </div>
-                        <p class="ig-bio">
-                            <strong>Joaquín Obregón</strong><br>
-                            💈 Cortes precisos, fade & perfilado.<br>
-                            📍 Berazategui, Buenos Aires.<br>
-                            Agenda tu turno por DM 📩
+                    </div>
+                </div>
+
+                <a href="#sobre-mi" class="scroll-down-btn" aria-label="Desplazarse a Sobre Mí">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </a>
+            </div>
+
+            <div class="hero-slider-wrapper">
+                <div class="slider-diagonal-line"></div>
+                <div class="hero-slides-viewport">
+                    <!-- Visuales dinámicos Modo Programador -->
+                    <img src="2.png" class="hero-slide dev-slide active" alt="Entorno de Código">
+                    <img src="HOMEpromos.png" class="hero-slide dev-slide" alt="PromoKiosco Estudio de Ofertas">
+                    <img src="HomeCalendario.png" class="hero-slide dev-slide" alt="CalendarioTec5 KRONOS">
+                    <img src="HOMEvitalia.png" class="hero-slide dev-slide" alt="Vitalia Almacén Saludable">
+                    <!-- Visuales dinámicos Modo Barbería -->
+                    <img src="1.png" class="hero-slide barber-slide" alt="Corte ObrBarber 1">
+                    <img src="4.png" class="hero-slide barber-slide" alt="Corte ObrBarber 2">
+                    <img src="3.png" class="hero-slide barber-slide" alt="Herramientas Barbería">
+                    <img src="5.png" class="hero-slide barber-slide" alt="Diseño Fade">
+                    <div class="slider-overlay-dark"></div>
+
+                    <!-- HUD flotante exclusivo Modo Programador -->
+                    <div class="hero-floating-hud dev-hud">
+                        <div class="hud-terminal-card">
+                            <div class="hud-dots"><span></span><span></span><span></span><small>obrbarber-dev —
+                                    zsh</small></div>
+                            <div class="hud-code-lines">
+                                <p><span class="c-gold">$</span> stack --active</p>
+                                <p class="c-muted">→ JS • HTML/CSS • Python • PHP • SQL • Firebase</p>
+                                <p><span class="c-gold">$</span> deploy --production</p>
+                                <p class="c-green">✓ Vitalia, Kronos, PromoKiosco & ObrBarber [ONLINE]</p>
+                            </div>
+                        </div>
+                        <div class="hud-mini-badges">
+                            <span><i class="devicon-javascript-plain colored"></i> ES6+</span>
+                            <span><i class="devicon-python-plain colored"></i> Python</span>
+                            <span><i class="fa-solid fa-bolt"></i> Firebase</span>
+                        </div>
+                    </div>
+
+                    <!-- HUD flotante exclusivo Modo Barbería -->
+                    <div class="hero-floating-hud barber-hud">
+                        <div class="hud-barber-card">
+                            <img src="obrbarber.jpg" alt="ObrBarber Logo">
+                            <div>
+                                <h4>@obrbarber</h4>
+                                <p>Fade • Texturas • Perfilado</p>
+                                <span class="barber-stars">★★★★★ Berazategui</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Marquee Strip -->
+        <div class="barber-marquee">
+            <div class="marquee-content" id="dynamicMarquee">
+                ✦ ARQUITECTURA LIMPIA ✦ FIREBASE REALTIME ✦ PYTHON & LÓGICA ✦ INTERFACES LIQUID GLASS ✦ RESOLUCIÓN DE
+                PROBLEMAS ✦ FULLSTACK WEB ✦ ARQUITECTURA LIMPIA ✦ FIREBASE REALTIME ✦ PYTHON & LÓGICA ✦ INTERFACES
+                LIQUID GLASS ✦ RESOLUCIÓN DE PROBLEMAS ✦ FULLSTACK WEB
+            </div>
+        </div>
+
+        <!-- ===== 1. SOBRE MÍ (Negro → Rojo) ===== -->
+        <section class="section-block section-sobremi" id="sobre-mi">
+            <div class="container">
+                <div class="tarjeta-sobremi reveal glass-effect">
+                    <div class="cara-container">
+                        <div class="cara-polaroid-frame">
+                            <img src="YO.png" alt="Joaquín Obregón" class="cara-img">
+                        </div>
+                    </div>
+                    <div class="caja-presentacion">
+                        <h2>SOBRE MÍ<span class="punto-rojo">.</span></h2>
+                        <h3 class="rol-destacado">Desarrollador de Software & Barbero Profesional</h3>
+                        <p>
+                            Cursando el 7mo año de la orientación en Programación en la Escuela Técnica N°5 de
+                            Berazategui,
+                            he descubierto que el software más eficiente no solo requiere buena lógica, sino entender a
+                            las
+                            personas que lo usan.
                         </p>
+                        <p>
+                            A través de mi experiencia en el trato directo con el público y, fundamentalmente, como
+                            barbero
+                            certificado con dos cursos finalizados, he forjado una ética de trabajo enfocada en el
+                            <strong>espíritu emprendedor, la escucha activa y la proactividad</strong>. Mi objetivo es
+                            combinar la precisión matemática del código con mis habilidades sociales para aportar
+                            soluciones
+                            de software que realmente impacten.
+                        </p>
+                        <div class="btn-cv-container">
+                            <a href="mi_cv.pdf" class="btn-cv" download>
+                                <span>DESCARGAR CV</span>
+                            </a>
+                        </div>
                     </div>
-                </div>
-
-                <div class="ig-grid">
-                    <a href="#" target="_blank" class="ig-post"><div class="ig-img-placeholder" style="background-image: url('1.png');"></div><div class="ig-overlay"><span><i class="fa-solid fa-heart"></i> 45</span><span><i class="fa-solid fa-comment"></i> 3</span></div></a>
-                    <a href="#" target="_blank" class="ig-post"><div class="ig-img-placeholder" style="background-image: url('2.png');"></div><div class="ig-overlay"><span><i class="fa-solid fa-heart"></i> 62</span><span><i class="fa-solid fa-comment"></i> 5</span></div></a>
-                    <a href="#" target="_blank" class="ig-post"><div class="ig-img-placeholder" style="background-image: url('3.png');"></div><div class="ig-overlay"><span><i class="fa-solid fa-heart"></i> 58</span><span><i class="fa-solid fa-comment"></i> 2</span></div></a>
-                    <a href="#" target="_blank" class="ig-post"><div class="ig-img-placeholder" style="background-image: url('5.png');"></div><div class="ig-overlay"><span><i class="fa-solid fa-heart"></i> 89</span><span><i class="fa-solid fa-comment"></i> 12</span></div></a>
-                    <a href="#" target="_blank" class="ig-post"><div class="ig-img-placeholder" style="background-image: url('4.png');"></div><div class="ig-overlay"><span><i class="fa-solid fa-heart"></i> 41</span><span><i class="fa-solid fa-comment"></i> 1</span></div></a>
-                    <a href="#" target="_blank" class="ig-post"><div class="ig-img-placeholder" style="background-image: url('6.png');"></div><div class="ig-overlay"><span><i class="fa-solid fa-heart"></i> 73</span><span><i class="fa-solid fa-comment"></i> 6</span></div></a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- CARRUSEL DE PROYECTOS (ESTILO COVERFLOW 3D INFINITO) -->
-    <section class="seccion-principal" id="proyectos">
-        <div class="container">
-            <h2 class="section-heading text-center reveal">PROYECTOS<span class="punto-rojo">.</span></h2>
-            
-            <div class="carousel-container reveal">
-                <button class="carousel-nav prev-carousel" aria-label="Anterior"><i class="fa-solid fa-chevron-left"></i></button>
-                
-                <div class="carousel-track">
-                    <!-- Proyecto 1 -->
-                    <div class="proyecto-card glass-effect magnetic-item-subtle" data-index="0">
-                        <div class="proyecto-img-wrapper">
-                            <img src="proyecto1.jpg" alt="Smart Parking" onerror="this.src='https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&q=80&w=600'">
-                            <div class="proyecto-overlay-color" style="background: rgba(217,37,37,0.3);"></div>
-                        </div>
-                        <div class="proyecto-contenido">
-                            <span class="tech-tag border-red">Python / Lógica</span>
-                            <h3>Smart Parking</h3>
-                            <p>Gestión de estacionamientos inteligentes. Sistema que rastrea la ocupación y barreras mediante lógica algorítmica.</p>
-                            <a href="#" class="btn-razor btn-small mt-3">Ver Código <i class="fa-solid fa-code"></i></a>
-                        </div>
+        <!-- ===== 2. HERRAMIENTAS (Azul) ===== -->
+        <section class="section-block section-herramientas" id="destrezas">
+            <div class="container">
+                <h2 class="section-heading text-center reveal">HERRAMIENTAS<span class="punto-rojo">.</span></h2>
+
+                <div class="stack-filter-bar reveal" role="tablist" aria-label="Filtrar herramientas">
+                    <button class="filter-chip stack-chip active" data-stack-filter="all">Todas</button>
+                    <button class="filter-chip stack-chip" data-stack-filter="frontend">Frontend & UI</button>
+                    <button class="filter-chip stack-chip" data-stack-filter="backend">Backend & Datos</button>
+                    <button class="filter-chip stack-chip" data-stack-filter="ia">Lógica & IA</button>
+                </div>
+
+                <div class="stack-grid" id="stackGrid">
+                    <div class="stack-item reveal" data-group="frontend" style="--lvl: 68%;"><i
+                            class="devicon-javascript-plain colored"></i><span>JAVASCRIPT</span><span>medio</span>
+                        <div class="skill-meter"><span></span></div>
                     </div>
-                    
-                    <!-- Proyecto 2 -->
-                    <div class="proyecto-card glass-effect magnetic-item-subtle" data-index="1">
-                        <div class="proyecto-img-wrapper">
-                            <img src="proyecto2.jpg" alt="Travel Agency" onerror="this.src='https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&q=80&w=600'">
-                            <div class="proyecto-overlay-color" style="background: rgba(29,53,87,0.3);"></div>
-                        </div>
-                        <div class="proyecto-contenido">
-                            <span class="tech-tag border-blue">UI/UX / Web</span>
-                            <h3>Travel Agency</h3>
-                            <p>Plataforma comercial para la venta de paquetes turísticos, desde wireframes hasta carrito de compras estructurado.</p>
-                            <a href="#" class="btn-razor btn-small mt-3">Ver Web <i class="fa-solid fa-globe"></i></a>
-                        </div>
+                    <div class="stack-item reveal delay-1" data-group="frontend" style="--lvl: 90%;"><i
+                            class="devicon-css3-plain colored"></i><span>CSS3</span><span>alto</span>
+                        <div class="skill-meter"><span></span></div>
                     </div>
-
-                    <!-- Proyecto 3 -->
-                    <div class="proyecto-card glass-effect magnetic-item-subtle" data-index="2">
-                        <div class="proyecto-img-wrapper">
-                            <img src="proyecto3.jpg" alt="Motor de Cálculo" onerror="this.src='https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&q=80&w=600'">
-                            <div class="proyecto-overlay-color" style="background: rgba(241,250,238,0.2);"></div>
-                        </div>
-                        <div class="proyecto-contenido">
-                            <span class="tech-tag border-white">Python / Core</span>
-                            <h3>Motor de Cálculo</h3>
-                            <p>Aplicación para procesar variables complejas implementando bucles iterativos y estructuras condicionales avanzadas.</p>
-                            <a href="#" class="btn-razor btn-small mt-3">Ver Código <i class="fa-solid fa-code"></i></a>
-                        </div>
+                    <div class="stack-item reveal delay-2" data-group="ia" style="--lvl: 52%;"><i
+                            class="devicon-python-plain colored"></i><span>PYTHON</span><span>medio-bajo</span>
+                        <div class="skill-meter"><span></span></div>
                     </div>
-
-                    <!-- Proyecto 4 -->
-                    <div class="proyecto-card glass-effect magnetic-item-subtle" data-index="3">
-                        <div class="proyecto-img-wrapper">
-                            <img src="proyecto4.jpg" alt="Barber Manager" onerror="this.src='https://images.unsplash.com/photo-1622286342621-4bd786c2447c?auto=format&fit=crop&q=80&w=600'">
-                            <div class="proyecto-overlay-color" style="background: rgba(197, 160, 89, 0.3);"></div>
-                        </div>
-                        <div class="proyecto-contenido">
-                            <span class="tech-tag border-blue" style="border-color: var(--vintage-gold); color: var(--vintage-gold);">PHP / SQL</span>
-                            <h3>Barber Manager</h3>
-                            <p>Sistema de gestión de turnos para barberías locales, control de inventario de productos y base de clientes fidelizados.</p>
-                            <a href="#" class="btn-razor btn-small mt-3">Ver Web <i class="fa-solid fa-globe"></i></a>
-                        </div>
+                    <div class="stack-item reveal delay-3" data-group="frontend" style="--lvl: 92%;"><i
+                            class="devicon-html5-plain colored"></i><span>HTML5</span><span>alto</span>
+                        <div class="skill-meter"><span></span></div>
                     </div>
-
-                    <!-- Proyecto 5 -->
-                    <div class="proyecto-card glass-effect magnetic-item-subtle" data-index="4">
-                        <div class="proyecto-img-wrapper">
-                            <img src="proyecto5.jpg" alt="Portfolio v1" onerror="this.src='https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=600'">
-                            <div class="proyecto-overlay-color" style="background: rgba(217,37,37,0.2);"></div>
-                        </div>
-                        <div class="proyecto-contenido">
-                            <span class="tech-tag border-red">HTML / CSS / JS</span>
-                            <h3>Portfolio Dev</h3>
-                            <p>Desarrollo y maquetación web de alto impacto visual implementando animaciones CSS y manipulación del DOM nativa.</p>
-                            <a href="#" class="btn-razor btn-small mt-3">Ver Código <i class="fa-solid fa-code"></i></a>
-                        </div>
+                    <div class="stack-item reveal delay-4" data-group="backend" style="--lvl: 65%;"><i
+                            class="devicon-php-plain colored"></i><span>PHP</span><span>medio</span>
+                        <div class="skill-meter"><span></span></div>
                     </div>
-                </div>
-
-                <button class="carousel-nav next-carousel" aria-label="Siguiente"><i class="fa-solid fa-chevron-right"></i></button>
-            </div>
-        </div>
-    </section>
-
-    <section class="seccion-oscura" id="formacion">
-        <div class="container">
-            <h2 class="section-heading reveal">TRAYECTORIA<span class="punto-rojo">.</span></h2>
-            <div class="grid-3x2">
-                <div class="carta-razor glass-effect reveal">
-                    <div class="card-line card-line-blue"></div>
-                    <i class="devicon-bash-plain tech-icon color-blue"></i>
-                    <h3>Técnico en Programación</h3>
-                    <span class="fecha-etiqueta">7mo Año - Técnica N°5</span>
-                    <p>Desarrollo de pensamiento abstracto, creación de algoritmos complejos y estructuración lógica mediante código limpio.</p>
-                </div>
-                <div class="carta-razor glass-effect reveal delay-1">
-                    <div class="card-line card-line-white"></div>
-                    <i class="fa-solid fa-scissors tech-icon color-white"></i>
-                    <h3>Curso Barbería, Principiante</h3>
-                    <span class="fecha-etiqueta">2021, dic - 2022, feb</span>
-                    <p><strong>Ink barber, Varela.</strong><br>120+ horas de formación. Fundamentos del estilismo, manejo de herramientas y atención en salón.</p>
-                </div>
-                <div class="carta-razor glass-effect reveal delay-2">
-                    <div class="card-line card-line-red"></div>
-                    <i class="fa-solid fa-fire-flame-curved tech-icon color-red"></i>
-                    <h3>Curso Barbería Profesional</h3>
-                    <span class="fecha-etiqueta">2023, feb - octubre</span>
-                    <p><strong>Instituto EVIC, Quilmes Centro.</strong><br>700+ horas de formación. Perfeccionamiento en fades, texturas y fidelización de clientes.</p>
-                </div>
-                <div class="carta-razor glass-effect reveal">
-                    <div class="card-line card-line-blue"></div>
-                    <i class="fa-solid fa-shop tech-icon color-blue"></i>
-                    <h3>Atención al Cliente y Repositor</h3>
-                    <span class="fecha-etiqueta">2025, mar - ago</span>
-                    <p><strong>Carnicería Mirtha, Marítimo.</strong><br>+160hs. Gestión directa con el cliente, control de stock y optimización comercial.</p>
-                </div>
-                <div class="carta-razor glass-effect reveal delay-1">
-                    <div class="card-line card-line-white"></div>
-                    <i class="fa-solid fa-snowflake tech-icon color-white"></i>
-                    <h3>Logística y Atención</h3>
-                    <span class="fecha-etiqueta">Sector Frigorífico</span>
-                    <p>Experiencia laboral en un frigorífico, con atención al cliente y trabajos continuos de reposición de productos en alta demanda.</p>
-                </div>
-                <div class="carta-razor glass-effect reveal delay-2">
-                    <div class="card-line card-line-red"></div>
-                    <i class="fa-solid fa-server tech-icon color-red"></i>
-                    <h3>Gestión de Proyectos</h3>
-                    <span class="fecha-etiqueta">Lógica y Sistemas</span>
-                    <p>Aplicación de fundamentos ágiles y lógica matemática para la resolución de problemas estructurados y despliegue de soluciones IT.</p>
+                    <div class="stack-item reveal" data-group="backend" style="--lvl: 88%;"><i
+                            class="devicon-git-plain colored"></i><span>GIT</span><span>alto</span>
+                        <div class="skill-meter"><span></span></div>
+                    </div>
+                    <div class="stack-item reveal delay-1" data-group="backend" style="--lvl: 86%;"><i
+                            class="devicon-mysql-plain colored"></i><span>SQL</span><span>alto</span>
+                        <div class="skill-meter"><span></span></div>
+                    </div>
+                    <div class="stack-item reveal delay-2" data-group="frontend" style="--lvl: 80%;"><i
+                            class="devicon-figma-plain colored"></i><span>UI
+                            DESIGN</span><span>medio-alto</span>
+                        <div class="skill-meter"><span></span></div>
+                    </div>
+                    <div class="stack-item reveal delay-3" data-group="ia" style="--lvl: 92%;">
+                        <div class="ai-icon"><i class="fa-solid fa-microchip"></i><span class="ai-text">IA</span></div>
+                        <span>PROMPTS</span><span>alto</span>
+                        <div class="skill-meter"><span></span></div>
+                    </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section class="seccion-principal" id="destrezas">
-        <div class="container">
-            <h2 class="section-heading text-center reveal">HERRAMIENTAS<span class="punto-rojo">.</span></h2>
-            <div class="stack-grid">
-                <div class="stack-item glass-effect item-blue magnetic-item reveal"><i class="devicon-javascript-plain colored"></i><span>JAVASCRIPT</span><span>medio</span></div>
-                <div class="stack-item glass-effect item-red magnetic-item reveal delay-1"><i class="devicon-css3-plain colored"></i><span>CSS3</span><span>alto</span></div>
-                <div class="stack-item glass-effect item-white magnetic-item reveal delay-2"><i class="devicon-python-plain colored"></i><span>PYTHON</span><span>medio-bajo</span></div>
-                <div class="stack-item glass-effect item-red magnetic-item reveal delay-3"><i class="devicon-html5-plain colored"></i><span>HTML5</span><span>alto</span></div>
-                <div class="stack-item glass-effect item-blue magnetic-item reveal delay-4"><i class="devicon-php-plain colored"></i><span>PHP</span><span>medio</span></div>
-                <div class="stack-item glass-effect item-white magnetic-item reveal"><i class="devicon-git-plain colored"></i><span>GIT</span><span>alto</span></div>
-                <div class="stack-item glass-effect item-blue magnetic-item reveal delay-1"><i class="devicon-mysql-plain colored"></i><span>SQL</span><span>alto</span></div>
-                <div class="stack-item glass-effect item-red magnetic-item reveal delay-2"><i class="devicon-figma-plain colored"></i><span>UI DESIGN</span><span>medio-alto</span></div>
-                <div class="stack-item glass-effect item-white magnetic-item reveal delay-3"><div class="ai-icon"><i class="fa-solid fa-microchip"></i><span class="ai-text">IA</span></div><span>PROMPTS</span><span>alto</span></div>
+        <!-- ===== 3. PROYECTOS (Blanco) ===== -->
+        <section class="section-block section-proyectos" id="proyectos">
+            <div class="container">
+                <h2 class="section-heading text-center reveal">PROYECTOS<span class="punto-rojo">.</span></h2>
+
+                <!-- Controles interactivos: Filtros por categoría + Selector de vista (Cascada 2xSlide vs Todos de a 2) -->
+                <div class="projects-toolbar reveal">
+                    <div class="projects-filters" id="projectsFilters" role="tablist" aria-label="Filtrar proyectos">
+                        <button class="proj-filter-btn active" data-filter="all">Todos (10)</button>
+                        <button class="proj-filter-btn" data-filter="destacados"><i class="fa-solid fa-star"></i>
+                            Destacados</button>
+                        <button class="proj-filter-btn" data-filter="sistemas">Firebase & Sistemas</button>
+                        <button class="proj-filter-btn" data-filter="web">Web & UI/UX</button>
+                        <button class="proj-filter-btn" data-filter="ia">IA & IoT</button>
+                    </div>
+
+                    <div class="projects-view-controls">
+                        <span class="projects-live-counter" id="projectsLiveCounter">Slide 1 / 5</span>
+                        <div class="view-toggle-pill" role="group" aria-label="Cambiar vista de proyectos">
+                            <button class="view-mode-btn active" data-view="cascade"
+                                title="Carrusel escalonado de a 2 cards superpuestas">
+                                <i class="fa-solid fa-layer-group"></i> Cascada 2×
+                            </button>
+                            <button class="view-mode-btn" data-view="grid"
+                                title="Grid paginado/desplazable de a 2 proyectos">
+                                <i class="fa-solid fa-table-columns"></i> Todos (De a 2)
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="projects-slider-wrapper reveal" id="projectsSliderWrapper">
+                    <button class="slider-nav slider-prev" aria-label="Anterior"><i
+                            class="fa-solid fa-chevron-left"></i></button>
+
+                    <div class="projects-slider-viewport">
+                        <div class="projects-slider-track" id="projectsTrack">
+                            <!-- Slides con 2 tarjetas apiladas en cascada inyectados por JS -->
+                        </div>
+                    </div>
+
+                    <button class="slider-nav slider-next" aria-label="Siguiente"><i
+                            class="fa-solid fa-chevron-right"></i></button>
+                </div>
+
+                <!-- Vista "Todos": Grid paginado y desplazable horizontalmente de a 2 proyectos (nunca estirado hacia abajo) -->
+                <div class="projects-paged-duo-wrap" id="projectsBentoGrid" hidden>
+                    <div class="projects-duo-scroll-track" id="projectsDuoTrack"></div>
+                    <div class="projects-duo-pagination" id="projectsDuoPagination"></div>
+                </div>
+
+                <!-- Dots indicator -->
+                <div class="slider-dots" id="sliderDots"></div>
             </div>
-        </div>
-    </section>
+        </section>
 
+        <!-- ===== 4. REDES (Naranja) ===== -->
+        <section class="section-block section-redes" id="redes">
+            <div class="container">
+                <h2 class="section-heading text-center reveal">SOCIAL & ESTILO<span class="punto-rojo">.</span></h2>
+
+                <div class="ig-wrapper reveal glass-effect">
+                    <div class="ig-header">
+                        <div class="ig-avatar">
+                            <div class="ig-avatar-ring">
+                                <img src="obrbarber.jpg" alt="Logo Barberia">
+                            </div>
+                        </div>
+                        <div class="ig-info">
+                            <div class="ig-username-row">
+                                <h3>@obrbarber</h3>
+                                <a href="https://instagram.com/obrbarber" target="_blank" rel="noopener"
+                                    class="btn-follow">Seguir <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+                                <a href="https://ig.me/m/obrbarber" target="_blank" rel="noopener"
+                                    class="btn-follow btn-turnos-ig">Enviar DM <i
+                                        class="fa-brands fa-instagram"></i></a>
+                            </div>
+                            <div class="ig-stats">
+                                <span><strong>+4 AÑOS</strong> cortando y dando estilo.</span>
+                            </div>
+                            <p class="ig-bio">
+                                <strong>Joaquín Obregón</strong><br>
+                                💈 Cortes precisos, fade & perfilado.<br>
+                                📍 Berazategui, Buenos Aires.<br>
+                                Agenda tu turno por DM 📩
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="ig-grid">
+                        <a href="https://www.instagram.com/p/DaOfgGcAZ1H/?dmpr=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA==   "
+                            class="ig-post">
+                            <div class="ig-img-placeholder" style="background-image: url('1.png');"></div>
+                            <div class="ig-overlay"><span><i class="fa-solid fa-heart"></i> 45</span><span><i
+                                        class="fa-solid fa-comment"></i> 3</span></div>
+                        </a>
+                        <a href="https://www.instagram.com/p/DYkalPSER8f/?lqvp=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+                            class="ig-post">
+                            <div class="ig-img-placeholder" style="background-image: url('2.png');"></div>
+                            <div class="ig-overlay"><span><i class="fa-solid fa-heart"></i> 62</span><span><i
+                                        class="fa-solid fa-comment"></i> 5</span></div>
+                        </a>
+                        <a href="https://www.instagram.com/p/DYkWUgegLcU/?gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+                            class="ig-post">
+                            <div class="ig-img-placeholder" style="background-image: url('3.png');"></div>
+                            <div class="ig-overlay"><span><i class="fa-solid fa-heart"></i> 58</span><span><i
+                                        class="fa-solid fa-comment"></i> 2</span></div>
+                        </a>
+                        <a href="https://www.instagram.com/p/DWro6CvAcnF/?bqrl=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+                            class="ig-post">
+                            <div class="ig-img-placeholder" style="background-image: url('5.png');"></div>
+                            <div class="ig-overlay"><span><i class="fa-solid fa-heart"></i> 89</span><span><i
+                                        class="fa-solid fa-comment"></i> 12</span></div>
+                        </a>
+                        <a href="https://www.instagram.com/p/DYYeeiGjPvD/?gwpx=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+                            class="ig-post">
+                            <div class="ig-img-placeholder" style="background-image: url('4.png');"></div>
+                            <div class="ig-overlay"><span><i class="fa-solid fa-heart"></i> 41</span><span><i
+                                        class="fa-solid fa-comment"></i> 1</span></div>
+                        </a>
+                        <a href="https://www.instagram.com/p/DSn_tIqgJdO/?knvt=MzRlODBiNWFlZA==&avpt=MzRlODBiNWFlZA=="
+                            class="ig-post">
+                            <div class="ig-img-placeholder" style="background-image: url('6.png');"></div>
+                            <div class="ig-overlay"><span><i class="fa-solid fa-heart"></i> 73</span><span><i
+                                        class="fa-solid fa-comment"></i> 6</span></div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 5. TRAYECTORIA (Naranja oscuro) ===== -->
+        <section class="section-block section-trayectoria" id="trayectoria">
+            <div class="container">
+                <h2 class="section-heading reveal">TRAYECTORIA<span class="punto-rojo">.</span></h2>
+                <div class="grid-3x2">
+                    <div class="carta-trayectoria reveal">
+                        <div class="card-line card-line-blue"></div>
+                        <i class="devicon-bash-plain tech-icon color-blue"></i>
+                        <h3>Técnico en Programación</h3>
+                        <span class="fecha-etiqueta">7mo Año - Técnica N°5</span>
+                        <p>Desarrollo de pensamiento abstracto, creación de algoritmos complejos y estructuración lógica
+                            mediante código limpio.</p>
+                    </div>
+                    <div class="carta-trayectoria reveal delay-1">
+                        <div class="card-line card-line-white"></div>
+                        <i class="fa-solid fa-scissors tech-icon color-white"></i>
+                        <h3>Curso Barbería, Principiante</h3>
+                        <span class="fecha-etiqueta">2021, dic - 2022, feb</span>
+                        <p><strong>Ink barber, Varela.</strong><br>120+ horas de formación. Fundamentos del estilismo,
+                            manejo de herramientas y atención en salón.</p>
+                    </div>
+                    <div class="carta-trayectoria reveal delay-2">
+                        <div class="card-line card-line-red"></div>
+                        <i class="fa-solid fa-fire-flame-curved tech-icon color-red"></i>
+                        <h3>Curso Barbería Profesional</h3>
+                        <span class="fecha-etiqueta">2023, feb - octubre</span>
+                        <p><strong>Instituto EVIC, Quilmes Centro.</strong><br>700+ horas de formación.
+                            Perfeccionamiento en
+                            fades, texturas y fidelización de clientes.</p>
+                    </div>
+                    <div class="carta-trayectoria reveal">
+                        <div class="card-line card-line-blue"></div>
+                        <i class="fa-solid fa-shop tech-icon color-blue"></i>
+                        <h3>Atención al Cliente y Repositor</h3>
+                        <span class="fecha-etiqueta">2025, mar - ago</span>
+                        <p><strong>Carnicería Mirtha, Marítimo.</strong><br>+160hs. Gestión directa con el cliente,
+                            control
+                            de stock y optimización comercial.</p>
+                    </div>
+                    <div class="carta-trayectoria reveal delay-1">
+                        <div class="card-line card-line-white"></div>
+                        <i class="fa-solid fa-snowflake tech-icon color-white"></i>
+                        <h3>Logística y Atención</h3>
+                        <span class="fecha-etiqueta">Sector Frigorífico</span>
+                        <p>Experiencia laboral en un frigorífico, con atención al cliente y trabajos continuos de
+                            reposición
+                            de productos en alta demanda.</p>
+                    </div>
+                    <div class="carta-trayectoria reveal delay-2">
+                        <div class="card-line card-line-red"></div>
+                        <i class="fa-solid fa-server tech-icon color-red"></i>
+                        <h3>Gestión de Proyectos</h3>
+                        <span class="fecha-etiqueta">Lógica y Sistemas</span>
+                        <p>Aplicación de fundamentos ágiles y lógica matemática para la resolución de problemas
+                            estructurados y despliegue de soluciones IT.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 6. CONTÁCTAME (Liquid Glass iOS 26) ===== -->
+        <section class="section-block section-contacto" id="contacto">
+            <div class="container">
+                <h2 class="section-heading text-center reveal">CONTÁCTAME<span class="punto-rojo">.</span></h2>
+                <p class="contact-subtitle text-center reveal">¿Tenés un proyecto en mente o querés hablar? Escribime
+                    directo por cualquiera de mis canales.</p>
+
+                <div class="contact-grid">
+                    <a href="mailto:Obregon2008joaquin@gmail.com" class="contact-card reveal">
+                        <div class="contact-icon-wrap icon-mail"><i class="fa-solid fa-envelope"></i></div>
+                        <h3>Correo</h3>
+                        <span class="contact-handle">Obregon2008joaquin@gmail.com</span>
+                        <span class="contact-cta">Enviar correo <i
+                                class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </a>
+
+                    <a href="https://wa.me/5491173671365?text=Hola%20Joaqu%C3%ADn%2C%20vi%20tu%20portfolio%20y%20me%20gustar%C3%ADa%20contactarte."
+                        target="_blank" rel="noopener" class="contact-card reveal delay-1">
+                        <div class="contact-icon-wrap icon-wsp"><i class="fa-brands fa-whatsapp"></i></div>
+                        <h3>WhatsApp</h3>
+                        <span class="contact-handle">+54 9 11 7367-1365</span>
+                        <span class="contact-cta">Chatear ahora <i
+                                class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </a>
+
+                    <a href="https://instagram.com/obrbarber" target="_blank" rel="noopener"
+                        class="contact-card reveal delay-2">
+                        <div class="contact-icon-wrap icon-ig"><i class="fa-brands fa-instagram"></i></div>
+                        <h3>Instagram</h3>
+                        <span class="contact-handle">@obrbarber</span>
+                        <span class="contact-cta">Abrir perfil <i
+                                class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </a>
+
+                    <a href="https://www.linkedin.com" target="_blank" rel="noopener"
+                        class="contact-card reveal delay-3">
+                        <div class="contact-icon-wrap icon-li"><i class="fa-brands fa-linkedin-in"></i></div>
+                        <h3>LinkedIn</h3>
+                        <span class="contact-handle">Joaquín Obregón</span>
+                        <span class="contact-cta">Conectar <i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wave divider: Naranja → Footer Negro -->
+        <div class="wave-divider">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <g class="gooey-group">
+                    <path d="M0,70 C200,25 400,85 600,45 C800,5 1000,65 1200,35 L1200,120 L0,120 Z"
+                        fill="rgba(5, 5, 5, 0.7)" />
+                    <circle class="wave-drop drop-1" cx="240" cy="55" r="15" fill="rgba(5, 5, 5, 0.85)" />
+                    <circle class="wave-drop drop-2" cx="620" cy="48" r="18" fill="rgba(5, 5, 5, 0.8)" />
+                    <circle class="wave-drop drop-3" cx="960" cy="54" r="13" fill="rgba(5, 5, 5, 0.85)" />
+                </g>
+            </svg>
+        </div>
+    </main>
+
+    <!-- ===== FOOTER (Negro) ===== -->
     <footer class="barber-footer">
         <div class="footer-gradient-line"></div>
         <div class="container">
             <div class="footer-grid">
                 <div class="footer-col branding-col">
                     <div class="logo-text">JOAQUIN_<span>OBREGON</span></div>
-                    <p class="footer-bio">Lógica matemática en el código. Precisión y estilo en el diseño y en la atención. Construyendo soluciones digitales modernas.</p>
+                    <p class="footer-bio">Lógica matemática en el código. Precisión y estilo en el diseño y en la
+                        atención. Construyendo soluciones digitales modernas.</p>
                 </div>
-                
+
                 <div class="footer-col links-col">
                     <h4>Navegación</h4>
                     <ul>
                         <li><a href="#sobre-mi">Sobre Mí</a></li>
-                        <li><a href="#formacion">Trayectoria</a></li>
+                        <li><a href="#destrezas">Herramientas</a></li>
                         <li><a href="#proyectos">Proyectos</a></li>
-                        <li><a href="#destrezas">Skills</a></li>
+                        <li><a href="#trayectoria">Trayectoria</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
                     </ul>
                 </div>
 
@@ -353,7 +587,8 @@
                     <h4>Contacto</h4>
                     <ul>
                         <li><i class="fa-solid fa-location-dot"></i> Berazategui, Buenos Aires</li>
-                        <li><i class="fa-solid fa-envelope"></i> <a href="mailto:Obregon2008joaquin@gmail.com">Obregon2008joaquin@gmail.com</a></li>
+                        <li><i class="fa-solid fa-envelope"></i> <a
+                                href="mailto:Obregon2008joaquin@gmail.com">Obregon2008joaquin@gmail.com</a></li>
                         <li><i class="fa-solid fa-school"></i> Técnica N°5</li>
                     </ul>
                 </div>
@@ -361,22 +596,115 @@
                 <div class="footer-col social-col">
                     <h4>Redes Sociales</h4>
                     <div class="social-icons">
-                        <a href="https://github.com" target="_blank" class="magnetic-item" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                        <a href="https://linkedin.com" target="_blank" class="magnetic-item" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                        <a href="https://instagram.com" target="_blank" class="magnetic-item" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://instagram.com/obrbarber" target="_blank" class="magnetic-item custom-ig-logo" aria-label="Instagram Barbería">
+                        <a href="https://github.com/joakoobr" target="_blank" rel="noopener" aria-label="GitHub"><i
+                                class="fa-brands fa-github"></i></a>
+                        <a href="https://www.linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i
+                                class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="https://ig.me/m/obrbarber" target="_blank" rel="noopener" aria-label="DM Instagram"><i
+                                class="fa-brands fa-instagram"></i></a>
+                        <a href="https://instagram.com/obrbarber" target="_blank" rel="noopener" class="custom-ig-logo"
+                            aria-label="Instagram Barbería">
                             <img src="obrbarber.jpg" alt="Obr Barber">
                         </a>
                     </div>
                 </div>
             </div>
-            
+
             <div class="footer-bottom">
                 <p class="copyright">© 2026 JOAQUÍN OBREGÓN. DISEÑADO CON CÓDIGO Y ESTILO.</p>
             </div>
         </div>
     </footer>
 
+    <!-- ===== MODAL DE PROYECTO ===== -->
+    <div class="modal-overlay" id="projectModal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+
+            <div class="modal-header">
+                <h2 id="modalTitle">Nombre del Proyecto</h2>
+                <p id="modalDescription">Descripción del proyecto...</p>
+            </div>
+
+            <div class="modal-gallery">
+                <!-- Switcher de Slider Dual: App/Web vs Canva/Diagramas -->
+                <div class="modal-slider-switcher" id="modalSliderSwitcher" role="tablist"
+                    aria-label="Tipo de galería del proyecto">
+                    <button class="modal-deck-tab active" id="btnSliderApp" data-deck="app" role="tab"
+                        aria-selected="true">
+                        <i class="fa-solid fa-laptop-code"></i> App / Web <span class="deck-count"
+                            id="countAppSlides">0</span>
+                    </button>
+                    <button class="modal-deck-tab" id="btnSliderCanva" data-deck="canva" role="tab"
+                        aria-selected="false">
+                        <i class="fa-solid fa-sitemap"></i> Canva / Diagramas <span class="deck-count"
+                            id="countCanvaSlides">0</span>
+                    </button>
+                </div>
+
+                <div class="modal-slide-stage">
+                    <button class="gallery-nav gallery-prev" onclick="prevGalleryImage()"
+                        aria-label="Diapositiva anterior"><i class="fa-solid fa-chevron-left"></i></button>
+                    <div class="modal-slide-viewport" id="modalGalleryTrack">
+                        <!-- Slide activo (imagen o video) inyectado por JS -->
+                    </div>
+                    <button class="gallery-nav gallery-next" onclick="nextGalleryImage()"
+                        aria-label="Siguiente diapositiva"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <div class="modal-gallery-meta">
+                    <span id="modalGalleryCounter">1 / 1</span>
+                    <span id="modalSlideCaption" class="modal-slide-caption">Vista general</span>
+                </div>
+                <div class="modal-thumbs-strip" id="modalThumbsStrip"></div>
+            </div>
+
+            <div class="modal-details">
+                <div class="modal-details-header">
+                    <h3>Descripción Extendida & Arquitectura</h3>
+                    <button type="button" class="btn-summary-toggle" id="btnToggleSummary" aria-expanded="false">
+                        <i class="fa-solid fa-list-check"></i> <span>Ver resumen</span>
+                    </button>
+                </div>
+
+                <!-- Panel desplegable "Ver resumen" (Puntos clave y destacados) -->
+                <div class="modal-summary-panel" id="modalSummaryPanel" hidden>
+                    <div class="summary-panel-top">
+                        <span class="summary-kicker"><i class="fa-solid fa-bolt"></i> PUNTOS CLAVE Y DESTACADOS</span>
+                        <span class="summary-stat-badge" id="modalHighlightStat"></span>
+                    </div>
+                    <ul class="summary-points-list" id="modalSummaryList"></ul>
+                </div>
+
+                <p id="modalDetails">Detalles técnicos del proyecto...</p>
+                <div class="modal-tech-tags" id="modalTags">
+                    <!-- Tags injected by JS -->
+                </div>
+
+                <!-- Manual de Usuario interactivo (se muestra automáticamente en proyectos con manual, ej. ParkingTech) -->
+                <div class="modal-manual-section" id="modalManualSection" hidden>
+                    <div class="manual-header">
+                        <div>
+                            <span class="manual-kicker"><i class="fa-solid fa-book-open"></i> <span id="manualKicker">MANUAL DE USUARIO</span></span>
+                            <h4 id="manualHeading">Guía Rápida de Uso</h4>
+                        </div>
+                        <span class="manual-badge" id="manualBadge"></span>
+                    </div>
+                    <div class="manual-tabs" id="manualTabs" role="tablist" aria-label="Secciones del manual de usuario">
+                        <!-- Pestañas del manual inyectadas por JS -->
+                    </div>
+                    <div class="manual-body" id="manualBody">
+                        <!-- Contenido responsive de la pestaña activa inyectado por JS -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions" id="modalActions">
+                <!-- Botones Web/Demo, Repo y Canva con estado/fallback inyectados por JS -->
+            </div>
+        </div>
+    </div>
+
     <script src="main.js"></script>
 </body>
+
 </html>
