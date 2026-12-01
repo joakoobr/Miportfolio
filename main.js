@@ -434,7 +434,7 @@ document.addEventListener("DOMContentLoaded", () => {
             ],
             canvaSlides: [],
             mainImage: "Cursos.png",
-            webUrl: "https://cursosmi-vlj9.onrender.com/cursosmi",
+            webUrl: "https://cursosmi-vlj9.onrender.com/",
             repoUrl: null,
             repoStatus: "Pendiente"
         },
